@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BFS Maze Solver</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>
+                BFS Maze Solver
+            </h1>
+
+            <p>
+                Interactive shortest path visualization using Breadth-First Search algorithm
+            </p>
+
+        </div>
+
+        <div class="header-badge">
+
+            BFS Visualization Engine
+
+        </div>
+
+    </header>
+
+    <!-- CONTROL PANEL -->
+
+    <section class="controls-panel">
+
+        <!-- ACTIONS -->
+
+        <div class="control-card">
+
+            <h3>
+                Actions
+            </h3>
+
+            <div class="button-group">
+
+                <button id="generateBtn">
+
+                    Generate Maze
+
+                </button>
+
+                <button id="resetBtn">
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SOLVE -->
+
+        <div class="control-card">
+
+            <h3>
+                Solve
+            </h3>
+
+            <div class="button-group">
+
+                <button id="solveBFSBtn">
+
+                    Run BFS
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MAZE SIZE -->
+
+        <div class="control-card">
+
+            <h3>
+                Maze Size
+            </h3>
+
+            <div class="button-group">
+
+                <button onclick="setMazeSize(15)">
+                    Small
+                </button>
+
+                <button onclick="setMazeSize(21)">
+                    Medium
+                </button>
+
+                <button onclick="setMazeSize(27)">
+                    Large
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SPEED -->
+
+        <div class="control-card">
+
+            <h3>
+                Speed
+            </h3>
+
+            <div class="button-group">
+
+                <button onclick="setSpeed(120)">
+                    Slow
+                </button>
+
+                <button onclick="setSpeed(50)">
+                    Normal
+                </button>
+
+                <button onclick="setSpeed(5)">
+                    Fast
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN PANEL -->
+
+    <main class="visualizers">
+
+        <section class="algorithm-panel">
+
+            <div class="algorithm-header">
+
+                BFS (Breadth-First Search)
+
+            </div>
+
+            <!-- MAZE -->
+
+            <div id="bfsMaze"
+                 class="maze-grid">
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="stats-panel">
+
+                <div class="stat-row">
+
+                    <span>
+                        Nodes Explored
+                    </span>
+
+                    <strong id="bfsNodes">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="stat-row">
+
+                    <span>
+                        Path Length
+                    </span>
+
+                    <strong id="bfsPath">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="stat-row">
+
+                    <span>
+                        Execution Time
+                    </span>
+
+                    <strong id="bfsTime">
+                        0 ms
+                    </strong>
+
+                </div>
+
+                <div class="stat-row">
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong id="bfsStatus">
+                        Ready
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- LEGEND -->
+
+    <section class="legend">
+
+        <div>
+            <span class="legend-box wall"></span>
+            Wall
+        </div>
+
+        <div>
+            <span class="legend-box path"></span>
+            Path
+        </div>
+
+        <div>
+            <span class="legend-box start"></span>
+            Start
+        </div>
+
+        <div>
+            <span class="legend-box end"></span>
+            End
+        </div>
+
+        <div>
+            <span class="legend-box bfs"></span>
+            Explored
+        </div>
+
+        <div>
+            <span class="legend-box solution"></span>
+            Final Path
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
